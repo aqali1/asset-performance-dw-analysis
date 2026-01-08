@@ -1,18 +1,19 @@
 # Asset Class Alpha: Performance Data Warehouse
 
 ## **Project Overview**
-In a volatile economic landscape, understanding the relationship between different asset classes is critical for portfolio resilience. This project builds an **end-to-end data pipeline** to analyse **10 years of historical returns** across Equities, Crypto, Gold, and Bonds.
+In a volatile economic landscape, understanding the relationship between different asset classes is critical for portfolio resilience. This project builds an end-to-end data pipeline to analyse 10 years of historical returns across Equities, Crypto, Gold, and Bonds.
 
 The core of this project is a custom-built Data Warehouse designed using dimensional modelling alongside Python ETL scripts and SQL Server.
 
 ---
 
-<img width="1920" height="1083" alt="Screenshot 2026-01-08 061453" src="https://github.com/user-attachments/assets/81e7f99a-5509-4c28-89ae-f3e0cad0fa10" />
-<img width="2192" height="1160" alt="Screenshot 2026-01-08 060656" src="https://github.com/user-attachments/assets/7114feba-3281-49b3-8c37-34b2b76ac9fc" />
-<img width="2236" height="1146" alt="Screenshot 2026-01-08 060624" src="https://github.com/user-attachments/assets/cc583a7a-4c3a-4366-b7c0-f9f96d009924" />
+<img width="2236" height="1146" alt="Screenshot 2026-01-08 060624" src="https://github.com/user-attachments/assets/1e86971a-5183-435b-86f6-d573c65fd375" />
+<img width="2192" height="1160" alt="Screenshot 2026-01-08 060656" src="https://github.com/user-attachments/assets/c999e8d2-fdad-447a-962f-0b050491178c" />
+<img width="1920" height="1083" alt="Screenshot 2026-01-08 061453" src="https://github.com/user-attachments/assets/57bf5bfe-bdb4-4268-9b58-72b4432eb5a1" />
+
 
 ## **The Architecture**
-I implemented a **Star Schema** architecture focused on scalability and analytical performance:
+I implemented a *star schema* architecture focused on scalability and analytical performance:
 
 
 * **Staging Layer:** Raw data is ingested via Python into an SQL Server staging table (`stg_AssetPrices`). The pipeline uses a truncate-and-reload strategy to ensure a clean slate for processing.
@@ -41,6 +42,6 @@ Traditional financial APIs often throttle historical daily data. To ensure a rob
 Rather than pre-calculating returns in Python, I utilised SQL Window Functions (`LAG`) within the ETL script. This allows the Fact table to dynamically calculate `DailyReturn` as data is loaded.
 
 ### **3. Price Normalisation for Comparison**
-Comparing an asset priced at $90,000 (BTC) to one at $200 (SPY) on a linear scale is impossible. I implemented **Price Normalisation (Base 100)** in the visualisation layer, allowing stakeholders to interpret the relative growth of $100 invested across all classes simultaneously.
+Comparing an asset priced at $90,000 (BTC) to one at $200 (SPY) on a linear scale is impossible. I implemented *price normalisation (Base 100)* in the visualisation layer, allowing stakeholders to interpret the relative growth of $100 invested across all classes simultaneously.
 
 
